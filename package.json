@@ -151,6 +151,7 @@
     "remix-island": "^0.2.0",
     "remix-utils": "^7.7.0",
     "rollup-plugin-node-polyfills": "^0.2.1",
+    "rollup-plugin-visualizer": "^6.0.3",
     "shiki": "^1.24.0",
     "tailwind-merge": "^2.2.1",
     "unist-util-visit": "^5.0.0",
@@ -204,7 +205,7 @@
     "vite-plugin-optimize-css-modules": "^1.1.0",
     "vite-tsconfig-paths": "^4.3.2",
     "vitest": "^2.1.7",
-    "wrangler": "^4.5.1"
+    "wrangler": "^3.114.14"
   },
   "resolutions": {
     "@typescript-eslint/utils": "^8.0.0-alpha.30"

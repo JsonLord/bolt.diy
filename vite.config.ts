@@ -5,6 +5,7 @@ import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import { optimizeCssModules } from 'vite-plugin-optimize-css-modules';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import * as dotenv from 'dotenv';
+import { visualizer } from 'rollup-plugin-visualizer';
 
 // Load environment variables from multiple files
 dotenv.config({ path: '.env.local' });
@@ -18,6 +19,12 @@ export default defineConfig((config) => {
     },
     build: {
       target: 'esnext',
+      sourcemap: false,
+    },
+    resolve: {
+      alias: {
+        path: 'path-browserify',
+      },
     },
     plugins: [
       nodePolyfills({
@@ -28,8 +35,9 @@ export default defineConfig((config) => {
           global: true,
         },
         protocolImports: true,
-        exclude: ['child_process', 'fs', 'path'],
+        exclude: ['child_process', 'fs'],
       }),
+      visualizer(),
       {
         name: 'buffer-polyfill',
         transform(code, id) {
